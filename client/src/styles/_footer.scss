@@ -1,0 +1,253 @@
+/* Footer styles — T-Shirty */
+.site-footer {
+  --footer-purple: #6424e8;
+  --footer-ink: #211a38;
+  --footer-muted: #777187;
+  --footer-line: #eae4f7;
+
+  width: 100%;
+  margin-top: 72px;
+  color: var(--footer-ink);
+  background:
+    radial-gradient(circle at 8% 8%, rgba(220, 204, 255, 0.45), transparent 27%),
+    radial-gradient(circle at 95% 95%, rgba(235, 216, 255, 0.55), transparent 30%),
+    #fbfaff;
+  border-top: 1px solid #f0eafa;
+
+  &__container {
+    width: min(100% - 48px, 1240px);
+    margin: 0 auto;
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 1fr 1.35fr;
+    gap: clamp(28px, 4vw, 58px);
+    padding: 58px 0 48px;
+  }
+
+  &__brand {
+    max-width: 300px;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--footer-ink);
+    font-size: 29px;
+    font-weight: 850;
+    letter-spacing: -1.2px;
+    text-decoration: none;
+  }
+
+  &__logo-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(145deg, #7c3cff, #5315d5);
+    border-radius: 14px;
+  }
+
+  &__description {
+    margin: 17px 0 21px;
+    color: var(--footer-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    a {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      color: var(--footer-purple);
+      background: #f0eaff;
+      border: 1px solid #e9dfff;
+      border-radius: 50%;
+      transition: 0.18s ease;
+
+      &:hover {
+        color: #fff;
+        background: var(--footer-purple);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__column,
+  &__newsletter {
+    h2 {
+      margin: 5px 0 19px;
+      color: var(--footer-ink);
+      font-size: 16px;
+      font-weight: 800;
+    }
+  }
+
+  &__column {
+    ul {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: var(--footer-muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: var(--footer-purple);
+      }
+    }
+  }
+
+  &__newsletter p {
+    margin: 0;
+    color: var(--footer-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  &__form {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--footer-line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--footer-ink);
+      background: rgba(255, 255, 255, 0.8);
+      font: inherit;
+
+      &::placeholder {
+        color: #9993a8;
+      }
+
+      &:focus {
+        border-color: var(--footer-purple);
+        box-shadow: 0 0 0 3px rgba(100, 36, 232, 0.12);
+      }
+    }
+
+    button {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      color: #fff;
+      background: var(--footer-purple);
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.18s ease;
+
+      &:hover {
+        background: #5117cf;
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  &__note {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--footer-muted);
+    font-size: 12px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  &__bottom {
+    display: flex;
+    min-height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-top: 1px solid var(--footer-line);
+    color: var(--footer-muted);
+    font-size: 13px;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__legal {
+    display: flex;
+    gap: 24px;
+
+    a {
+      color: var(--footer-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--footer-purple);
+      }
+    }
+  }
+
+  &__made span {
+    color: #e65372;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    margin-top: 48px;
+
+    &__container {
+      width: min(100% - 40px, 1240px);
+    }
+
+    &__main {
+      grid-template-columns: 1fr;
+      gap: 34px;
+      padding: 42px 0 36px;
+    }
+
+    &__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0;
+    }
+
+    &__legal {
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+  }
+}
